@@ -1,0 +1,7 @@
+Việc chèn mã nguồn tính thời gian thủ công bằng System.currentTimeMillis()
+ vi phạm nghiêm trọng các nguyên tắc thiết kế phần mềm sau:
+ Vi phạm nguyên tắc đơn nhiệm (Single Responsibility Principle - SRP):
+ Hàm processPayment phải đảm nhận hai nhiệm vụ cùng lúc: xử lý nghiệp vụ thanh toán ngân hàng và đo lường hiệu năng hệ thống.
+ Gây ra hiện tượng Đan xen mã (Code Tangling): Code logic nghiệp vụ bị trộn lẫn với code hạ tầng (log, security, performance tracking),
+ làm giảm khả năng đọc hiểu mã nguồn.Gây ra hiện tượng Phân tán mã (Code Scattering): Logic đo thời gian sẽ phải copy-paste lặp lại ở tất cả các hàm khác trong hệ thống,
+  dẫn đến trùng lặp code và cực kỳ khó bảo trì khi cần thay đổi định dạng log.
